@@ -1149,72 +1149,79 @@ function buildMarine() {
 
   const torso = new THREE.Group();
   torso.name = 'torso';
-  torso.position.set(0, 1.08, 0);
+  torso.position.set(0, 1.14, 0);
   body.add(torso);
 
   // Pelvis / belt / pouches / groin plate
   const pb = new Builder();
-  pb.add(rounded(0.42, 0.22, 0.32, 0.1), armorDark, [0, 1.04, 0]);
-  pb.add(rounded(0.48, 0.08, 0.34, 0.03), leather, [0, 1.06, 0]);
-  pb.add(rounded(0.12, 0.1, 0.06, 0.02), trim, [0, 1.06, -0.18]);
+  pb.add(rounded(0.44, 0.24, 0.34, 0.06), armorDark, [0, 1.1, 0]);
+  pb.add(rounded(0.5, 0.08, 0.36, 0.02), leather, [0, 1.12, 0]);
+  pb.add(rounded(0.12, 0.1, 0.06, 0.02), trim, [0, 1.12, -0.18]);
+  pb.add(rounded(0.08, 0.06, 0.02, 0.01), armorDark, [0, 1.12, -0.21]);
   for (const side of [-1, 1]) {
-    pb.add(rounded(0.12, 0.14, 0.08, 0.03), leather, [side * 0.2, 1.0, -0.15], [0, 0, side * 0.1]);
-    pb.add(rounded(0.03, 0.03, 0.03, 0.01), trim, [side * 0.2, 1.03, -0.2]);
-    pb.add(rounded(0.14, 0.22, 0.18, 0.05), armorMid, [side * 0.27, 0.96, 0], [0, 0, side * 0.1]);
+    pb.add(rounded(0.12, 0.14, 0.08, 0.03), leather, [side * 0.2, 1.06, -0.15], [0, 0, side * 0.1]);
+    pb.add(rounded(0.03, 0.03, 0.03, 0.01), trim, [side * 0.2, 1.09, -0.2]);
+    pb.add(rounded(0.1, 0.12, 0.07, 0.03), leather, [side * 0.12, 1.06, -0.17], [0, 0, side * 0.06]);
+    pb.add(rounded(0.025, 0.025, 0.025, 0.01), trim, [side * 0.12, 1.09, -0.22]);
+    pb.add(rounded(0.14, 0.22, 0.18, 0.05), armorMid, [side * 0.27, 1.02, 0], [0, 0, side * 0.1]);
+    pb.add(rounded(0.02, 0.2, 0.02, 0.01), trim, [side * 0.34, 1.02, -0.08]);
   }
-  pb.add(rounded(0.18, 0.24, 0.12, 0.06), armorDark, [0, 0.88, -0.14], [0.1, 0, 0]);
-  pb.add(rounded(0.2, 0.025, 0.03, 0.01), trim, [0, 1.0, -0.18]);
+  pb.add(rounded(0.18, 0.24, 0.12, 0.06), armorDark, [0, 0.94, -0.14], [0.1, 0, 0]);
+  pb.add(rounded(0.02, 0.2, 0.02, 0.01), trim, [0, 0.94, -0.21]);
+  addSkull(pb, 0, 0.96, -0.21, 0.35, trim, armorDark);
+  pb.add(rounded(0.2, 0.025, 0.03, 0.01), trim, [0, 1.06, -0.18]);
   pb.build(body);
 
   // Torso / chest armor / aquila / purity seal / gorget
   const tb = new Builder();
-  tb.add(sphere(0.36, 24, 16), armor, [0, 0.44, 0], [0, 0, 0], [1.0, 0.8, 0.65]);
-  tb.add(sphere(0.28, 24, 16), armorLight, [0, 0.46, -0.18], [0, 0, 0], [1.0, 0.95, 0.55]);
-  tb.add(sphere(0.24, 20, 14), armorMid, [0, 0.26, -0.16], [0, 0, 0], [1.0, 0.6, 0.6]);
-  tb.add(rounded(0.4, 0.16, 0.28, 0.08), armorDark, [0, 0.14, 0]);
-  tb.add(rounded(0.4, 0.12, 0.3, 0.06), armorMid, [0, 0.72, 0]);
-  tb.add(rounded(0.42, 0.025, 0.32, 0.01), trim, [0, 0.78, 0]);
-  tb.add(rounded(0.56, 0.38, 0.12, 0.06), armorMid, [0, 0.44, 0.2]);
+  tb.add(rounded(0.56, 0.5, 0.42, 0.08), armor, [0, 0.36, 0]);
+  tb.add(rounded(0.52, 0.34, 0.18, 0.06), armorLight, [0, 0.46, -0.2]);
+  tb.add(rounded(0.42, 0.22, 0.34, 0.06), armorMid, [0, 0.18, -0.02]);
+  tb.add(rounded(0.38, 0.16, 0.28, 0.06), armorDark, [0, 0.14, 0]);
+  tb.add(rounded(0.38, 0.12, 0.3, 0.05), armorMid, [0, 0.72, 0]);
+  tb.add(rounded(0.4, 0.025, 0.32, 0.01), trim, [0, 0.78, 0]);
+  tb.add(rounded(0.52, 0.38, 0.12, 0.05), armorMid, [0, 0.44, 0.2]);
   for (const side of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
-      tb.add(rounded(0.03, 0.02, 0.06, 0.01), armorDark, [side * 0.26, 0.4 + i * 0.03, -0.3]);
+      tb.add(rounded(0.03, 0.02, 0.06, 0.01), armorDark, [side * 0.23, 0.4 + i * 0.03, -0.3]);
     }
-    tb.add(rounded(0.04, 0.3, 0.04, 0.01), trim, [side * 0.3, 0.42, -0.2]);
+    tb.add(rounded(0.04, 0.3, 0.04, 0.01), trim, [side * 0.27, 0.42, -0.2]);
   }
   for (let i = 0; i < 3; i++) {
-    tb.add(rounded(0.38, 0.05, 0.14, 0.02), armorMid, [0, 0.12 + i * 0.06, -0.2]);
+    tb.add(rounded(0.34, 0.05, 0.14, 0.02), armorMid, [0, 0.12 + i * 0.06, -0.2]);
   }
   for (const side of [-1, 1]) {
-    tb.add(cyl(0.02, 0.02, 0.2, 8), rubber, [side * 0.2, 0.18, -0.12]);
+    tb.add(cyl(0.02, 0.02, 0.2, 8), rubber, [side * 0.16, 0.18, -0.22]);
   }
-  addSkull(tb, 0, 0.5, -0.32, 0.95, trim, armorDark);
+  addSkull(tb, 0, 0.5, -0.32, 0.9, trim, armorDark);
   for (const side of [-1, 1]) {
-    tb.add(rounded(0.24, 0.12, 0.03, 0.04), trim, [side * 0.17, 0.46, -0.33], [0, 0, side * 0.18]);
+    tb.add(rounded(0.22, 0.12, 0.03, 0.04), trim, [side * 0.15, 0.46, -0.33], [0, 0, side * 0.18]);
   }
-  addWing(tb, -1, 0, 0.5, -0.32, 0.85, trim);
-  addWing(tb, 1, 0, 0.5, -0.32, 0.85, trim);
-  addPuritySeal(tb, 0.2, 0.34, -0.33, [0, 0, 0.1], 1);
+  addWing(tb, -1, 0, 0.5, -0.32, 0.9, trim);
+  addWing(tb, 1, 0, 0.5, -0.32, 0.9, trim);
+  addPuritySeal(tb, 0.18, 0.34, -0.33, [0, 0, 0.1], 1);
   for (const side of [-1, 1]) {
-    addRivet(tb, side * 0.24, 0.62, -0.31, trim, 0.012);
-    addRivet(tb, side * 0.24, 0.3, -0.31, trim, 0.012);
-    addRivet(tb, side * 0.28, 0.5, -0.22, trim, 0.012);
+    addRivet(tb, side * 0.21, 0.62, -0.31, trim, 0.012);
+    addRivet(tb, side * 0.21, 0.3, -0.31, trim, 0.012);
+    addRivet(tb, side * 0.25, 0.5, -0.22, trim, 0.012);
   }
-  tb.add(cyl(0.1, 0.11, 0.12, 12), rubber, [0, 0.7, 0]);
+  tb.add(cyl(0.09, 0.1, 0.12, 12), rubber, [0, 0.7, 0]);
   tb.build(torso);
 
   // Head / Mark VII helmet with skull, cheek hoses, vertical grille
   const head = new THREE.Group();
   head.name = 'head';
   head.position.set(0, 0.78, 0);
-  head.scale.set(1.08, 1.08, 1.08);
+  head.scale.set(1.12, 1.12, 1.12);
   torso.add(head);
 
   const hb = new Builder();
-  hb.add(sphere(0.17, 24, 16), armor, [0, 0.17, 0], [0, 0, 0], [1.0, 1.15, 1.08]);
+  hb.add(rounded(0.3, 0.26, 0.34, 0.12), armor, [0, 0.18, 0]);
+  hb.add(rounded(0.04, 0.06, 0.3, 0.02), armorMid, [0, 0.31, 0]);
   hb.add(rounded(0.22, 0.24, 0.12, 0.08), armorLight, [0, 0.1, -0.15]);
   hb.add(rounded(0.05, 0.14, 0.05, 0.02), armorMid, [0, 0.14, -0.22]);
   hb.add(rounded(0.06, 0.05, 0.28, 0.02), armorLight, [0, 0.31, 0]);
-  hb.add(rounded(0.08, 0.025, 0.3, 0.01), trim, [0, 0.36, 0]);
+  hb.add(rounded(0.08, 0.025, 0.3, 0.01), trim, [0, 0.32, 0]);
   for (const side of [-1, 1]) {
     hb.add(rounded(0.13, 0.05, 0.14, 0.025), armorMid, [side * 0.07, 0.23, -0.17], [0, 0, side * 0.18]);
     hb.add(rounded(0.09, 0.03, 0.025, 0.01), lens, [side * 0.07, 0.17, -0.23], [0, 0, side * 0.12]);
@@ -1247,13 +1254,15 @@ function buildMarine() {
   torso.add(backpack);
 
   const bb = new Builder();
-  bb.add(rounded(0.44, 0.4, 0.26, 0.12), armor, [0, 0, 0]);
+  bb.add(rounded(0.46, 0.42, 0.28, 0.08), armor, [0, 0, 0]);
   bb.add(rounded(0.34, 0.08, 0.18, 0.03), armorDark, [0, 0.22, 0]);
+  bb.add(rounded(0.36, 0.02, 0.2, 0.01), trim, [0, 0.26, 0]);
   for (const x of [-0.12, -0.04, 0.04, 0.12]) {
     bb.add(rounded(0.02, 0.06, 0.02, 0.006), armorMid, [x, 0.22, 0.1]);
   }
   for (const x of [-0.14, 0.14]) {
     bb.add(cyl(0.06, 0.07, 0.18, 12), armorMid, [x, 0.3, 0.05]);
+    bb.add(cyl(0.072, 0.072, 0.02, 12), trim, [x, 0.36, 0.05]);
     bb.add(cyl(0.07, 0.075, 0.04, 12), trimDark, [x, 0.4, 0.05]);
     bb.add(cyl(0.05, 0.06, 0.08, 12), rubber, [x, 0.46, 0.05]);
   }
@@ -1261,14 +1270,21 @@ function buildMarine() {
   bb.add(cyl(0.09, 0.09, 0.02, 12), trim, [0, 0.05, 0.21], [Math.PI / 2, 0, 0]);
   for (const side of [-1, 1]) {
     bb.add(cyl(0.018, 0.018, 0.3, 8), rubber, [side * 0.2, 0.1, 0.1]);
+    bb.add(cyl(0.022, 0.022, 0.03, 8), trim, [side * 0.2, 0.2, 0.1]);
+    for (let i = 0; i < 3; i++) {
+      bb.add(rounded(0.03, 0.02, 0.06, 0.01), armorDark, [side * 0.23, 0.1 + i * 0.04, 0.02]);
+    }
+    bb.add(rounded(0.03, 0.02, 0.08, 0.01), trim, [side * 0.23, 0.22, 0.02]);
   }
   addSkull(bb, 0, 0.1, 0.22, 0.5, trim, armorDark);
   addWing(bb, -1, 0, 0.1, 0.22, 0.5, trim);
   addWing(bb, 1, 0, 0.1, 0.22, 0.5, trim);
   addPuritySeal(bb, 0.18, 0.0, 0.16, [0, 0, 0.1], 0.8);
+  addPuritySeal(bb, -0.18, 0.0, 0.16, [0, 0, -0.1], 0.8);
   for (const side of [-1, 1]) {
     addRivet(bb, side * 0.18, 0.18, 0.14, trim, 0.012);
     addRivet(bb, side * 0.18, -0.1, 0.14, trim, 0.012);
+    addRivet(bb, side * 0.18, 0.04, 0.14, trim, 0.012);
   }
   bb.build(backpack);
 
@@ -1276,7 +1292,7 @@ function buildMarine() {
   function makeArm(name, side) {
     const arm = new THREE.Group();
     arm.name = name;
-    arm.position.set(side * 0.52, 0.45, 0);
+    arm.position.set(side * 0.46, 0.45, 0);
     torso.add(arm);
 
     const ab = new Builder();
@@ -1285,33 +1301,35 @@ function buildMarine() {
 
     // Shoulder joint under the pauldron
     ab.add(sphere(0.13, 12, 8), armorDark, [0, 0, 0]);
-    // Layered pauldron: rounded shell, domed top, gold rim, emblem
-    ab.add(rounded(0.38, 0.34, 0.38, 0.16), armor, [side * 0.04, 0.02, 0]);
-    ab.add(rounded(0.34, 0.12, 0.34, 0.06), armorLight, [side * 0.04, 0.16, 0]);
-    ab.add(torus(0.18, 0.018, 8, 24), trim, [side * 0.04, -0.12, 0], [Math.PI / 2, 0, 0]);
+    // Layered angular pauldron: shell, raised top plate, gold rims, emblem
+    ab.add(rounded(0.38, 0.34, 0.38, 0.06), armor, [side * 0.04, 0.02, 0]);
+    ab.add(rounded(0.34, 0.1, 0.34, 0.03), armorLight, [side * 0.04, 0.18, 0]);
+    ab.add(rounded(0.32, 0.02, 0.32, 0.01), trim, [side * 0.04, 0.23, 0]);
+    ab.add(rounded(0.32, 0.02, 0.02, 0.01), trim, [side * 0.04, 0.23, -0.16]);
+    ab.add(torus(0.18, 0.018, 8, 24), trim, [side * 0.04, -0.14, 0], [Math.PI / 2, 0, 0]);
     if (side < 0) {
-      ab.add(rounded(0.32, 0.16, 0.04, 0.02), armor, [side * 0.09, 0.06, -0.17]);
-      addSkull(ab, side * 0.09, 0.06, -0.2, 0.45, trim, armorDark);
-      addWing(ab, -1, side * 0.09, 0.06, -0.2, 0.45, trim);
-      addWing(ab, 1, side * 0.09, 0.06, -0.2, 0.45, trim);
+      ab.add(rounded(0.28, 0.16, 0.04, 0.02), armor, [side * 0.09, 0.06, -0.17]);
+      addSkull(ab, side * 0.09, 0.06, -0.2, 0.4, trim, armorDark);
+      addWing(ab, -1, side * 0.09, 0.06, -0.2, 0.4, trim);
+      addWing(ab, 1, side * 0.09, 0.06, -0.2, 0.4, trim);
     } else {
-      addPuritySeal(ab, side * 0.12, 0.02, -0.2, [0, 0, side * 0.1], 0.8);
+      addPuritySeal(ab, side * 0.12, 0.02, -0.2, [0, 0, side * 0.1], 0.75);
     }
-    for (const dx of [-0.12, -0.06, 0, 0.06, 0.12]) {
-      addRivet(ab, side * 0.04 + dx, -0.12, -0.19, trim, 0.012);
+    for (const dx of [-0.1, -0.05, 0, 0.05, 0.1]) {
+      addRivet(ab, side * 0.04 + dx, -0.14, -0.19, trim, 0.012);
     }
 
     // Upper arm / forearm
-    ab.limb(V(0, 0, 0), elbow, 0.12, 0.1, armorDark, 10);
-    limbBand(ab, V(0, 0, 0), elbow, 0.22, 0.36, 0.125, 0.115, armorMid, 10);
-    limbBand(ab, V(0, 0, 0), elbow, 0.55, 0.68, 0.115, 0.105, armorLight, 10);
-    ab.add(sphere(0.12, 16, 12), armor, [elbow.x * 0.5, elbow.y * 0.5, elbow.z * 0.5], [0.3, 0, side * 0.1], [0.9, 1.1, 0.9]);
-    ab.limb(elbow, wrist, 0.1, 0.085, armorDark, 10);
-    limbBand(ab, elbow, wrist, 0.2, 0.34, 0.105, 0.095, armorMid, 10);
-    limbBand(ab, elbow, wrist, 0.62, 0.78, 0.095, 0.085, armorLight, 10);
-    ab.add(sphere(0.1, 16, 12), armor, [elbow.x * 0.5 + wrist.x * 0.5, elbow.y * 0.5 + wrist.y * 0.5, elbow.z * 0.5 + wrist.z * 0.5], [0.4, 0, side * 0.1], [0.9, 1.1, 0.9]);
-    ab.add(sphere(0.09, 12, 8), armorLight, elbow.toArray());
-    ab.add(rounded(0.13, 0.1, 0.13, 0.04), armorDark, wrist.toArray());
+    ab.limb(V(0, 0, 0), elbow, 0.14, 0.12, armorDark, 10);
+    limbBand(ab, V(0, 0, 0), elbow, 0.22, 0.36, 0.145, 0.135, armorMid, 10);
+    limbBand(ab, V(0, 0, 0), elbow, 0.55, 0.68, 0.135, 0.125, armorLight, 10);
+    ab.add(sphere(0.14, 16, 12), armor, [elbow.x * 0.5, elbow.y * 0.5, elbow.z * 0.5], [0.3, 0, side * 0.1], [0.9, 1.1, 0.9]);
+    ab.limb(elbow, wrist, 0.12, 0.105, armorDark, 10);
+    limbBand(ab, elbow, wrist, 0.2, 0.34, 0.125, 0.115, armorMid, 10);
+    limbBand(ab, elbow, wrist, 0.62, 0.78, 0.115, 0.105, armorLight, 10);
+    ab.add(sphere(0.12, 16, 12), armor, [elbow.x * 0.5 + wrist.x * 0.5, elbow.y * 0.5 + wrist.y * 0.5, elbow.z * 0.5 + wrist.z * 0.5], [0.4, 0, side * 0.1], [0.9, 1.1, 0.9]);
+    ab.add(sphere(0.11, 12, 8), armorLight, elbow.toArray());
+    ab.add(rounded(0.15, 0.12, 0.15, 0.04), armorDark, wrist.toArray());
 
     // Hand / fingers
     ab.add(rounded(0.09, 0.07, 0.11, 0.03), rubber, [wrist.x, wrist.y, wrist.z]);
@@ -1333,8 +1351,8 @@ function buildMarine() {
   function makeLeg(name, side) {
     const leg = new THREE.Group();
     leg.name = name;
-    leg.position.set(side * 0.24, 1.08, 0);
-    leg.scale.set(1, 1.08, 1);
+    leg.position.set(side * 0.24, 1.14, 0);
+    leg.scale.set(1, 1.14, 1);
     body.add(leg);
 
     const lb = new Builder();
@@ -1349,29 +1367,38 @@ function buildMarine() {
     limbBand(lb, knee, ankle, 0.58, 0.72, 0.13, 0.115, armorMid, 10);
 
     // Thigh plate
-    lb.add(rounded(0.32, 0.36, 0.32, 0.13), armor, [side * 0.02, -0.22, 0.06], [0.1, 0, 0]);
-    lb.add(rounded(0.26, 0.3, 0.14, 0.1), armorLight, [side * 0.02, -0.22, -0.14], [0.1, 0, 0]);
-    lb.add(rounded(0.24, 0.025, 0.03, 0.01), trim, [side * 0.02, -0.4, -0.18]);
-    // Knee pad with gold rim
-    lb.add(sphere(0.13, 16, 12), armorLight, [side * 0.02, -0.45, -0.14], [0, 0, 0], [1.0, 0.95, 1.0]);
-    lb.add(torus(0.12, 0.014, 8, 24), trim, [side * 0.02, -0.45, -0.14]);
+    lb.add(rounded(0.34, 0.38, 0.34, 0.08), armor, [side * 0.02, -0.22, 0.06], [0.1, 0, 0]);
+    lb.add(rounded(0.28, 0.32, 0.14, 0.06), armorLight, [side * 0.02, -0.22, -0.14], [0.1, 0, 0]);
+    lb.add(rounded(0.24, 0.025, 0.03, 0.01), trim, [side * 0.02, -0.4, -0.21]);
+    for (const dx of [-0.12, 0.12]) {
+      lb.add(rounded(0.02, 0.3, 0.02, 0.01), trim, [side * 0.02 + dx, -0.22, -0.21]);
+    }
+    // Angular knee pad with gold rim
+    lb.add(rounded(0.24, 0.2, 0.14, 0.07), armorLight, [side * 0.02, -0.45, -0.16]);
+    lb.add(rounded(0.22, 0.02, 0.02, 0.01), trim, [side * 0.02, -0.55, -0.23]);
+    for (const dx of [-0.12, 0.12]) {
+      lb.add(rounded(0.02, 0.18, 0.02, 0.01), trim, [side * 0.02 + dx, -0.45, -0.23]);
+    }
     // Shin guard
-    lb.add(rounded(0.26, 0.4, 0.26, 0.09), armor, [side * 0.02, -0.65, 0.06]);
-    lb.add(rounded(0.18, 0.32, 0.12, 0.06), armorLight, [side * 0.02, -0.65, -0.14]);
+    lb.add(rounded(0.28, 0.42, 0.28, 0.06), armor, [side * 0.02, -0.65, 0.06]);
+    lb.add(rounded(0.2, 0.34, 0.12, 0.05), armorLight, [side * 0.02, -0.65, -0.14]);
     lb.add(rounded(0.02, 0.3, 0.02, 0.01), trim, [side * 0.14, -0.65, -0.1]);
+    for (const dx of [-0.1, 0.1]) {
+      lb.add(rounded(0.02, 0.3, 0.02, 0.01), trim, [side * 0.02 + dx, -0.65, -0.2]);
+    }
     // Ankle guard / boot / sole / toe cap / heel
     lb.add(rounded(0.2, 0.1, 0.22, 0.04), armorDark, [side * 0.02, -0.84, -0.02]);
     lb.add(rounded(0.26, 0.16, 0.42, 0.06), armorDark, [side * 0.02, -0.92, -0.1]);
-    lb.add(rounded(0.28, 0.05, 0.44, 0.02), trimDark, [side * 0.02, -0.975, -0.1]);
+    lb.add(rounded(0.28, 0.05, 0.44, 0.02), rubber, [side * 0.02, -0.975, -0.1]);
     lb.add(rounded(0.24, 0.12, 0.18, 0.05), armorLight, [side * 0.02, -0.9, -0.3]);
     lb.add(rounded(0.22, 0.12, 0.14, 0.04), armorDark, [side * 0.02, -0.9, 0.08]);
     lb.add(rounded(0.26, 0.025, 0.03, 0.01), trim, [side * 0.02, -0.95, -0.3]);
-    if (side > 0) {
-      addPuritySeal(lb, side * 0.17, -0.3, -0.13, [0, 0, side * 0.1], 0.7);
-    }
+    lb.add(rounded(0.24, 0.02, 0.02, 0.01), trim, [side * 0.02, -0.84, -0.39]);
+    lb.add(rounded(0.24, 0.02, 0.02, 0.01), trim, [side * 0.02, -0.95, 0.15]);
+    addPuritySeal(lb, side * 0.17, -0.3, -0.13, [0, 0, side * 0.1], 0.7);
     for (const dx of [-0.08, 0.08]) {
-      addRivet(lb, side * 0.02 + dx, -0.22, -0.17, trim, 0.012);
-      addRivet(lb, side * 0.02 + dx, -0.65, -0.17, trim, 0.012);
+      addRivet(lb, side * 0.02 + dx, -0.22, -0.21, trim, 0.012);
+      addRivet(lb, side * 0.02 + dx, -0.65, -0.2, trim, 0.012);
     }
     lb.build(leg);
   }

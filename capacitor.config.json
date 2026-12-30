@@ -1,0 +1,8 @@
+{
+  "appId": "com.penink.astartesii",
+  "appName": "ASTARTES II",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

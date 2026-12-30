@@ -29,14 +29,73 @@
 
 點擊畫面可鎖定滑鼠視角；若瀏覽器不支援指標鎖定，可用方向鍵轉向。
 
+### 觸控操作（手機／平板）
+
+| 控制 | 動作 |
+| --- | --- |
+| 左下虛擬搖桿 | 移動；推到底自動衝刺 |
+| 右側畫面拖曳 | 轉向瞄準 |
+| FIRE | 射擊（按住連發） |
+| ADS | 按住瞄準 |
+| JUMP | 跳躍 |
+| R | 裝填 |
+| C | 蹲下／站立 |
+| V | 切換第一／第三人稱 |
+| PAUSE | 暫停／繼續 |
+
+觸控介面會依裝置自動啟用；桌面瀏覽器維持鍵盤滑鼠操作。
+
 ## 執行
 
-直接以瀏覽器開啟 `index.html` 即可（單一檔案，模型與貼圖已內嵌，支援 `file://`）。若要本機伺服器：
+### 網頁版（已部署）
+
+- 公開網址：https://astartes-ii.pages.dev/
+- 原始碼：https://github.com/penink-WH/astartes-ii
+- 可安裝 PWA：桌面 Chrome／Edge 或 Android Chrome 可「安裝應用程式」；iOS Safari 可「加入主畫面」。Service Worker 僅在 HTTPS 且非 Capacitor／非 QA 模式時註冊。
+
+直接以瀏覽器開啟 `index.html` 也可執行（單一檔案，模型與貼圖已內嵌，支援 `file://`）。若要本機伺服器：
 
 ```bash
 python3 -m http.server 8080
 # 開啟 http://127.0.0.1:8080/index.html
 ```
+
+### 桌面下載版（Electron）
+
+建置產物位於 `downloads/`（不納入 git）：
+
+- `ASTARTES-II-macOS-universal.zip`：macOS（Apple Silicon／Intel）
+- `ASTARTES-II-Windows-x64.zip`：Windows x64
+- `ASTARTES-II-Linux-x64.tar.gz`：Linux x64
+
+重新封裝：
+
+```bash
+cp index.html electron/index.html
+npx @electron/packager electron "ASTARTES-II" --platform=darwin --arch=universal --out=downloads --icon=electron/icon.icns --overwrite
+npx @electron/packager electron "ASTARTES-II" --platform=win32 --arch=x64 --out=downloads --icon=electron/icon.ico --overwrite
+npx @electron/packager electron "ASTARTES-II" --platform=linux --arch=x64 --out=downloads --overwrite
+```
+
+### Android 下載版
+
+- `downloads/ASTARTES-II-Android-debug.apk`：Android 8.0+（minSdk 26）除錯簽章 APK，可直接側載安裝。
+- 重新建置：
+
+```bash
+cp index.html www/index.html
+npx cap sync android
+cd android
+JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew clean assembleDebug --no-daemon
+```
+
+### iOS
+
+目前環境沒有完整 Xcode 與簽章憑證，無法產生 IPA。iOS 使用者可先透過 Safari 開啟網頁版並「加入主畫面」；若要原生 iOS 版，需在具備 Xcode 與 Apple Developer 帳號的環境執行 `npx cap add ios` 後簽章建置。
+
+### 校驗碼
+
+`downloads/SHA256SUMS.txt` 包含 macOS、Windows、Linux 與 Android 產物的 SHA-256。
 
 ## 開發
 
@@ -50,14 +109,19 @@ npm test         # 無頭 Chrome 完整 QA（需本機 Chrome）
 - `src/`：遊戲模組（`main.js`、`player.js`、`weapon.js`、`entities.js`、`arena.js`、`textures.js`、`audio.js`）。
 - `tools/exporter.js`：程序化模型生成器（爆彈槍、異形、Retributor）。
 - `tools/preview.js`、`tools/preview.mjs`：獨立模型預覽與多角度截圖。
-- `test/qa.mjs`：Playwright 無頭瀏覽器 QA。
+- `test/qa.mjs`：Playwright 無頭 Chrome 完整 QA（桌面流程、第三人稱、Boss、勝敗、手機寬度）。
+- `test/touch.mjs`：Playwright 觸控操作 QA（搖桿、射擊、瞄準、跳躍、裝填、蹲下、視角、拖曳轉向、暫停）。
+- `test/deploy-check.mjs`：檢查 Cloudflare Pages 公開網址、Service Worker 與 manifest。
+- `test/electron-check.mjs`：啟動封裝後的 macOS Electron App，透過 CDP 驗證操作。
 
 ## 已知限制
 
 - 角色與場景為程序化低中階細節模型，非動畫電影級高模；外觀是依參考圖與設定資料製作的同人風格近似。
 - 音效為 WebAudio 即時合成，無外部音檔。
 - 無頭瀏覽器通常無法真正取得指標鎖定；實際操作請以有焦點的桌面瀏覽器開啟。
-- 目前僅提供網頁版；桌面與行動下載版為後續工作。
+- Android 版目前為除錯簽章 APK；iOS 原生版受環境限制尚未提供。
+- 桌面版以 Electron 封裝單一 HTML，首次啟動需載入內嵌模型，可能需數秒。
+- 公開網頁版以 Cloudflare Pages 為準；GitHub Pages 仍受建置流程限制。
 
 ## 授權
 

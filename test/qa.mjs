@@ -84,6 +84,14 @@ await page.waitForTimeout(1200);
 console.log('START', await snap());
 await shot('gameplay-start');
 
+// Third-person view toggle and screenshot.
+await qa('setView', 'third');
+await page.waitForTimeout(500);
+console.log('THIRD', await snap());
+await shot('third-person');
+await qa('setView', 'first');
+await page.waitForTimeout(200);
+
 // Real keyboard movement + sprint.
 const beforeMove = await snap();
 await page.keyboard.down('KeyW');

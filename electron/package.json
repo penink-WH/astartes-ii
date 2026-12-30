@@ -1,0 +1,10 @@
+{
+  "name": "astartes-ii",
+  "productName": "ASTARTES II",
+  "version": "1.0.0",
+  "description": "Unofficial fan-made first/third-person bolter shooter. Not affiliated with Games Workshop.",
+  "author": "penink-WH",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js"
+}

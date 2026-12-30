@@ -1,3 +1,11 @@
 node_modules/
 tools/preview.bundle.js
 .DS_Store
+downloads/
+android/
+www/
+electron/index.html
+electron/manifest.webmanifest
+electron/sw.js
+electron/icons/
+electron/icon.iconset/

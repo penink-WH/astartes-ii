@@ -8,7 +8,7 @@ const CROUCH_EYE_DROP = 0.6;
 const CROUCH_ROOT_DROP = 0.18;
 const LEAN_ROLL = 0.15;
 const JUMP_LEG_TUCK = 0.35;
-const THIRD_OFFSET = new THREE.Vector3(0.9, 2.5, 3.6);
+const THIRD_OFFSET = new THREE.Vector3(0.9, 2.6, 4.4);
 
 function decodeBase64(base64) {
   const binary = atob(base64);
@@ -183,9 +183,13 @@ export async function createPlayer({ scene, camera, textures, audio, weapon }) {
     } else {
       const cos = Math.cos(yaw);
       const sin = Math.sin(yaw);
-      const camX = pos.x + THIRD_OFFSET.x * cos + THIRD_OFFSET.z * sin;
-      const camZ = pos.z - THIRD_OFFSET.x * sin + THIRD_OFFSET.z * cos;
-      const camY = pos.y + jumpY + THIRD_OFFSET.y - crouch * 0.35;
+      const portrait = cam.aspect < 1;
+      const offsetX = portrait ? 0.6 : THIRD_OFFSET.x;
+      const offsetY = portrait ? 2.6 : THIRD_OFFSET.y;
+      const offsetZ = portrait ? 5.2 : THIRD_OFFSET.z;
+      const camX = pos.x + offsetX * cos + offsetZ * sin;
+      const camZ = pos.z - offsetX * sin + offsetZ * cos;
+      const camY = pos.y + jumpY + offsetY - crouch * 0.35;
       const camPos = new THREE.Vector3(camX, camY, camZ);
       resolveCircle(camPos, 0.3, obstacles || []);
       cam.position.set(camPos.x, camY, camPos.z);
