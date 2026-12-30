@@ -167,10 +167,15 @@
     </div>
   </div>
   <script>
-    if ('serviceWorker' in navigator && !new URLSearchParams(window.location.search).has('qa')) {
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor && !new URLSearchParams(window.location.search).has('qa')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+    }
+  </script>
+  <script>
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar) {
+      window.Capacitor.Plugins.StatusBar.hide().catch(() => {});
     }
   </script>
   <script>/*__BUNDLE__*/</script>

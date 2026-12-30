@@ -196,7 +196,10 @@ const looked = await snap();
 console.log('TOUCH_LOOK', {
   beforeYaw: beforeLook.player.yaw,
   afterYaw: looked.player.yaw,
-  changed: Math.abs(looked.player.yaw - beforeLook.player.yaw) > 0.01
+  changed: Math.abs(looked.player.yaw - beforeLook.player.yaw) > 0.01,
+  beforeAmmo: beforeLook.ammo,
+  afterAmmo: looked.ammo,
+  accidentalFire: looked.ammo < beforeLook.ammo
 });
 
 // Pause button.
