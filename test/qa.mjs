@@ -16,13 +16,24 @@ function startServer() {
         res.end();
         return;
       }
-      const filePath = urlPath === '/' ? htmlPath : path.join(root, urlPath);
+      let filePath;
+      if (urlPath === '/manifest.webmanifest') filePath = path.join(root, 'web', 'manifest.webmanifest');
+      else if (urlPath === '/sw.js') filePath = path.join(root, 'web', 'sw.js');
+      else if (urlPath.startsWith('/icons/')) filePath = path.join(root, 'web', urlPath);
+      else filePath = urlPath === '/' ? htmlPath : path.join(root, urlPath);
       if (!filePath.startsWith(root) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
         res.writeHead(404);
         res.end('not found');
         return;
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      const ext = path.extname(filePath);
+      const types = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'text/javascript; charset=utf-8',
+        '.webmanifest': 'application/manifest+json; charset=utf-8',
+        '.png': 'image/png'
+      };
+      res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       fs.createReadStream(filePath).pipe(res);
     });
     server.listen(0, '127.0.0.1', () => resolve(server));
