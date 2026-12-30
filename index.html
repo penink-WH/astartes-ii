@@ -1444,7 +1444,7 @@ body.touch .touch-note {
     </div>
   </div>
   <script>
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && !new URLSearchParams(window.location.search).has('qa')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
