@@ -502,6 +502,193 @@ body {
   }
 }
 
+.touch-controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;
+}
+
+body.touch .touch-controls {
+  display: block;
+}
+
+body.touch .hud-bottom {
+  top: 96px;
+  bottom: auto;
+  align-items: flex-start;
+  padding: 0 14px;
+  background: none;
+}
+
+body.touch .boss-bar {
+  top: 200px;
+}
+
+body.touch .wave-banner {
+  top: 30%;
+}
+
+body.touch .toast {
+  bottom: 36%;
+}
+
+body.touch .pointer-hint {
+  display: none;
+}
+
+.touch-joystick {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1px solid rgba(176, 138, 72, 0.38);
+  background: radial-gradient(circle at 50% 50%, rgba(24, 26, 32, 0.55) 0%, rgba(8, 9, 12, 0.78) 100%);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-joystick::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(176, 138, 72, 0.16);
+  pointer-events: none;
+}
+
+.touch-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 220, 200, 0.4);
+  background: radial-gradient(circle at 35% 30%, rgba(190, 150, 86, 0.55), rgba(90, 70, 40, 0.55));
+  box-shadow: 0 0 14px rgba(176, 138, 72, 0.3);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.touch-buttons {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 180px;
+  height: 180px;
+  pointer-events: none;
+}
+
+.touch-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(176, 138, 72, 0.42);
+  background: radial-gradient(circle at 35% 30%, rgba(30, 32, 38, 0.82), rgba(8, 9, 12, 0.86));
+  color: #e6dcc8;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+.touch-btn:focus-visible {
+  outline: 2px solid #e5c27a;
+  outline-offset: 2px;
+}
+
+.touch-btn.active {
+  border-color: rgba(230, 190, 110, 0.85);
+  background: radial-gradient(circle at 35% 30%, rgba(120, 90, 40, 0.85), rgba(40, 28, 12, 0.9));
+  box-shadow: 0 0 16px rgba(217, 164, 65, 0.35);
+  transform: scale(0.96);
+}
+
+.touch-fire {
+  right: 0;
+  bottom: 0;
+  width: 88px;
+  height: 88px;
+  border-color: rgba(200, 60, 40, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(80, 20, 16, 0.85), rgba(18, 6, 5, 0.9));
+  color: #ffd9cc;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.touch-fire.active {
+  border-color: rgba(255, 110, 80, 0.95);
+  background: radial-gradient(circle at 35% 30%, rgba(180, 50, 30, 0.9), rgba(60, 12, 8, 0.95));
+  box-shadow: 0 0 22px rgba(255, 80, 50, 0.5);
+}
+
+.touch-aim {
+  right: 0;
+  bottom: 100px;
+}
+
+.touch-jump {
+  right: 0;
+  bottom: 174px;
+}
+
+.touch-reload {
+  right: 100px;
+  bottom: 0;
+}
+
+.touch-crouch {
+  right: 100px;
+  bottom: 100px;
+}
+
+.touch-view {
+  right: 100px;
+  bottom: 174px;
+}
+
+.touch-pause {
+  position: absolute;
+  top: 72px;
+  right: 14px;
+  padding: 6px 10px;
+  border: 1px solid rgba(176, 138, 72, 0.35);
+  background: rgba(8, 9, 12, 0.72);
+  color: #cbbda4;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-pause:focus-visible {
+  outline: 2px solid #e5c27a;
+  outline-offset: 2px;
+}
+
+.touch-pause:active {
+  background: rgba(60, 40, 20, 0.8);
+}
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -593,6 +780,27 @@ body {
   border-bottom: 1px solid rgba(176, 138, 72, 0.18);
   background: rgba(5, 6, 8, 0.45);
   text-align: left;
+}
+
+.touch-note {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(176, 138, 72, 0.18);
+  border-bottom: 1px solid rgba(176, 138, 72, 0.18);
+  background: rgba(5, 6, 8, 0.45);
+  text-align: left;
+}
+
+body.touch .title-controls {
+  display: none;
+}
+
+body.touch .touch-note {
+  display: grid;
 }
 
 .control-row {
@@ -898,7 +1106,8 @@ body {
     font-size: 12px;
   }
 
-  .title-controls {
+  .title-controls,
+  .touch-note {
     grid-template-columns: 1fr;
     gap: 6px;
     padding: 10px 12px;
@@ -931,6 +1140,94 @@ body {
 
   .result-value {
     font-size: 18px;
+  }
+
+  .touch-joystick {
+    left: 16px;
+    bottom: 16px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .touch-knob {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+
+  .touch-buttons {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  body.touch .hud-bottom {
+    top: 88px;
+    padding: 0 10px;
+  }
+
+  body.touch .boss-bar {
+    top: 188px;
+  }
+
+  .touch-pause {
+    top: 64px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .touch-joystick {
+    left: 12px;
+    bottom: 12px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .touch-knob {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+  }
+
+  .touch-buttons {
+    right: 12px;
+    bottom: 12px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .touch-btn {
+    width: 56px;
+    height: 56px;
+    font-size: 9px;
+  }
+
+  .touch-fire {
+    width: 78px;
+    height: 78px;
+    font-size: 11px;
+  }
+
+  .touch-aim {
+    bottom: 88px;
+  }
+
+  .touch-jump {
+    bottom: 152px;
+  }
+
+  .touch-reload {
+    right: 88px;
+  }
+
+  .touch-crouch {
+    right: 88px;
+    bottom: 88px;
+  }
+
+  .touch-view {
+    right: 88px;
+    bottom: 152px;
   }
 }
 

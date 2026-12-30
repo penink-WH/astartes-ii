@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07080b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <title>ASTARTES II — RETRIBUTORS // 淨化行動</title>
   <style>/*__CSS__*/</style>
 </head>
@@ -51,6 +56,21 @@
         </div>
       </div>
 
+      <div id="touch-controls" class="touch-controls" aria-label="觸控操作">
+        <div id="touch-joystick" class="touch-joystick" role="application" aria-label="移動搖桿">
+          <div id="touch-knob" class="touch-knob"></div>
+        </div>
+        <div class="touch-buttons">
+          <button id="touch-fire" class="touch-btn touch-fire" type="button" aria-label="射擊">FIRE</button>
+          <button id="touch-aim" class="touch-btn touch-aim" type="button" aria-label="瞄準">ADS</button>
+          <button id="touch-jump" class="touch-btn touch-jump" type="button" aria-label="跳躍">JUMP</button>
+          <button id="touch-reload" class="touch-btn touch-reload" type="button" aria-label="裝填">R</button>
+          <button id="touch-crouch" class="touch-btn touch-crouch" type="button" aria-label="蹲下">C</button>
+          <button id="touch-view" class="touch-btn touch-view" type="button" aria-label="切換第一／第三人稱">V</button>
+        </div>
+        <button id="touch-pause" class="touch-pause" type="button" aria-label="暫停">PAUSE</button>
+      </div>
+
       <div id="wave-banner" class="wave-banner" aria-hidden="true">
         <div id="wave-banner-title" class="wave-banner-title"></div>
         <div id="wave-banner-sub" class="wave-banner-sub"></div>
@@ -87,6 +107,13 @@
           <div class="control-row"><span class="key">R</span><span>裝填</span></div>
           <div class="control-row"><span class="key">M</span><span>音效開關</span></div>
           <div class="control-row"><span class="key">ESC / P</span><span>暫停</span></div>
+        </div>
+        <div class="touch-note">
+          <div class="control-row"><span class="key">左側搖桿</span><span>移動；推到底自動衝刺</span></div>
+          <div class="control-row"><span class="key">右側畫面</span><span>拖曳轉向瞄準</span></div>
+          <div class="control-row"><span class="key">FIRE / ADS</span><span>射擊／按住瞄準</span></div>
+          <div class="control-row"><span class="key">JUMP / R / C / V</span><span>跳躍／裝填／蹲下／視角</span></div>
+          <div class="control-row"><span class="key">PAUSE</span><span>暫停行動</span></div>
         </div>
         <button id="btn-start" class="btn btn-primary" type="button">開始淨化行動</button>
         <div class="disclaimer">非官方粉絲自製作品，與 Games Workshop / Warhammer 無關；不使用官方素材。</div>
@@ -139,6 +166,13 @@
       </div>
     </div>
   </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
   <script>/*__BUNDLE__*/</script>
 </body>
 </html>

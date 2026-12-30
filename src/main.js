@@ -28,6 +28,7 @@ const SPAWN_INTERVAL = 0.7;
 const INTERMISSION = 3.0;
 const IMPACT_POOL = 12;
 const LOW_POWER = /Mobi|Android/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 4;
+const TOUCH = new URLSearchParams(window.location.search).has('touch') || window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 
 const WAVES = [
   { count: 5, subtitle: 'HOSTILE SIGNAL // 異形蟲群' },
@@ -74,6 +75,18 @@ const victoryScore = document.getElementById('victory-score');
 const defeatTime = document.getElementById('defeat-time');
 const defeatKills = document.getElementById('defeat-kills');
 const defeatScore = document.getElementById('defeat-score');
+const touchControls = document.getElementById('touch-controls');
+const touchJoystick = document.getElementById('touch-joystick');
+const touchKnob = document.getElementById('touch-knob');
+const touchFire = document.getElementById('touch-fire');
+const touchAim = document.getElementById('touch-aim');
+const touchJump = document.getElementById('touch-jump');
+const touchReload = document.getElementById('touch-reload');
+const touchCrouch = document.getElementById('touch-crouch');
+const touchView = document.getElementById('touch-view');
+const touchPause = document.getElementById('touch-pause');
+
+document.body.classList.toggle('touch', TOUCH);
 
 const overlays = {
   loading: document.getElementById('overlay-loading'),
@@ -147,6 +160,18 @@ const keys = {
   arrowUp: false,
   arrowDown: false
 };
+const touch = {
+  moveX: 0,
+  moveY: 0,
+  sprint: false,
+  lookId: null,
+  lookX: 0,
+  lookY: 0,
+  joyId: null,
+  joyRadius: 0,
+  joyCenterX: 0,
+  joyCenterY: 0
+};
 
 let renderer;
 let scene;
@@ -188,13 +213,35 @@ function syncCamera() {
 }
 
 function updatePointerHint() {
-  const show = state.mode === 'playing' && !state.pointerLocked;
+  const show = state.mode === 'playing' && !state.pointerLocked && !TOUCH;
   pointerHint.classList.toggle('active', show);
   pointerHint.setAttribute('aria-hidden', String(!show));
 }
 
+function resetTouchInput() {
+  state.fireHeld = false;
+  state.ads = false;
+  touch.moveX = 0;
+  touch.moveY = 0;
+  touch.sprint = false;
+  touch.lookId = null;
+  touch.joyId = null;
+  if (touchKnob) touchKnob.style.transform = 'translate(0px, 0px)';
+  if (touchFire) touchFire.classList.remove('active');
+  if (touchAim) touchAim.classList.remove('active');
+  if (touchJump) touchJump.classList.remove('active');
+  if (touchReload) touchReload.classList.remove('active');
+  syncTouchButtons();
+}
+
+function syncTouchButtons() {
+  if (touchCrouch) touchCrouch.classList.toggle('active', state.crouch);
+  if (touchView) touchView.classList.toggle('active', !!marine && marine.view === 'third');
+}
+
 function setMode(mode) {
   state.mode = mode;
+  if (mode !== 'playing') resetTouchInput();
   if (mode !== 'playing' && document.pointerLockElement === canvas) {
     const result = document.exitPointerLock ? document.exitPointerLock() : null;
     if (result && typeof result.catch === 'function') result.catch(() => {});
@@ -279,6 +326,7 @@ function updateHUD() {
     bossBar.classList.remove('active');
     bossBar.setAttribute('aria-hidden', 'true');
   }
+  syncTouchButtons();
 }
 
 function resetRun() {
@@ -336,6 +384,7 @@ function resetRun() {
   bossBar.classList.remove('active');
   bossBar.setAttribute('aria-hidden', 'true');
   bossFill.style.width = '0%';
+  resetTouchInput();
   syncCamera();
   updateHUD();
 }
@@ -574,9 +623,13 @@ function updatePlayer(dt) {
   if (keys.s) moveZ -= 1;
   if (keys.d) moveX += 1;
   if (keys.a) moveX -= 1;
+  if (touch.moveX !== 0 || touch.moveY !== 0) {
+    moveX += touch.moveX;
+    moveZ += touch.moveY;
+  }
   const len = Math.hypot(moveX, moveZ);
   state.moving = len > 0;
-  state.sprint = state.moving && keys.shift && !state.crouch && !state.ads;
+  state.sprint = state.moving && (keys.shift || touch.sprint) && !state.crouch && !state.ads;
   if (len > 0) {
     moveX /= len;
     moveZ /= len;
@@ -734,6 +787,7 @@ function update(dt) {
 }
 
 function requestPointerLock() {
+  if (TOUCH) return;
   if (!canvas.requestPointerLock) {
     showToast('此瀏覽器不支援指標鎖定，可用方向鍵轉向');
     return;
@@ -862,6 +916,183 @@ function onMouseDown(event) {
 function onMouseUp(event) {
   if (event.button === 0) state.fireHeld = false;
   else if (event.button === 2) state.ads = false;
+}
+
+function onTouchLookStart(event) {
+  if (event.pointerType !== 'touch') return;
+  if (state.mode !== 'playing' || touch.lookId !== null) return;
+  touch.lookId = event.pointerId;
+  touch.lookX = event.clientX;
+  touch.lookY = event.clientY;
+  if (canvas.setPointerCapture) {
+    try {
+      canvas.setPointerCapture(event.pointerId);
+    } catch (err) {
+      // Pointer capture can fail if the pointer is already released.
+    }
+  }
+  event.preventDefault();
+}
+
+function onTouchLookMove(event) {
+  if (event.pointerId !== touch.lookId) return;
+  const dx = event.clientX - touch.lookX;
+  const dy = event.clientY - touch.lookY;
+  touch.lookX = event.clientX;
+  touch.lookY = event.clientY;
+  const sensitivity = LOOK_SENSITIVITY * 1.1;
+  player.yaw -= dx * sensitivity;
+  player.pitch -= dy * sensitivity;
+  player.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, player.pitch));
+  state.lookDeltaX += dx;
+  syncCamera();
+  event.preventDefault();
+}
+
+function onTouchLookEnd(event) {
+  if (event.pointerId !== touch.lookId) return;
+  touch.lookId = null;
+  if (canvas.releasePointerCapture) {
+    try {
+      canvas.releasePointerCapture(event.pointerId);
+    } catch (err) {
+      // Pointer capture can fail if the pointer is already released.
+    }
+  }
+}
+
+function updateJoystick(event) {
+  const rect = touchJoystick.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const radius = rect.width * 0.3;
+  let dx = event.clientX - cx;
+  let dy = event.clientY - cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist > radius) {
+    dx = (dx / dist) * radius;
+    dy = (dy / dist) * radius;
+  }
+  touchKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  const nx = dx / radius;
+  const ny = dy / radius;
+  touch.moveX = nx;
+  touch.moveY = -ny;
+  touch.sprint = Math.hypot(nx, ny) > 0.82;
+}
+
+function onJoystickDown(event) {
+  if (state.mode !== 'playing' || touch.joyId !== null) return;
+  touch.joyId = event.pointerId;
+  if (touchJoystick.setPointerCapture) {
+    try {
+      touchJoystick.setPointerCapture(event.pointerId);
+    } catch (err) {
+      // Pointer capture can fail if the pointer is already released.
+    }
+  }
+  updateJoystick(event);
+  event.preventDefault();
+}
+
+function onJoystickMove(event) {
+  if (event.pointerId !== touch.joyId) return;
+  updateJoystick(event);
+  event.preventDefault();
+}
+
+function onJoystickEnd(event) {
+  if (event.pointerId !== touch.joyId) return;
+  touch.joyId = null;
+  touch.moveX = 0;
+  touch.moveY = 0;
+  touch.sprint = false;
+  touchKnob.style.transform = 'translate(0px, 0px)';
+  if (touchJoystick.releasePointerCapture) {
+    try {
+      touchJoystick.releasePointerCapture(event.pointerId);
+    } catch (err) {
+      // Pointer capture can fail if the pointer is already released.
+    }
+  }
+}
+
+function bindTouchButton(button, onDown, onUp) {
+  if (!button) return;
+  button.addEventListener('pointerdown', (event) => {
+    if (state.mode !== 'playing') return;
+    event.preventDefault();
+    if (button.setPointerCapture) {
+      try {
+        button.setPointerCapture(event.pointerId);
+      } catch (err) {
+        // Pointer capture can fail if the pointer is already released.
+      }
+    }
+    button.classList.add('active');
+    onDown(event);
+  });
+  const end = (event) => {
+    button.classList.remove('active');
+    if (onUp) onUp(event);
+  };
+  button.addEventListener('pointerup', end);
+  button.addEventListener('pointercancel', end);
+}
+
+function onTouchFireDown() {
+  state.fireHeld = true;
+  tryFire();
+}
+
+function onTouchFireUp() {
+  state.fireHeld = false;
+}
+
+function onTouchAimDown() {
+  state.ads = true;
+}
+
+function onTouchAimUp() {
+  state.ads = false;
+}
+
+function onTouchJumpDown() {
+  keys.space = true;
+}
+
+function onTouchJumpUp() {
+  keys.space = false;
+}
+
+function onTouchReloadDown() {
+  weapon.reload();
+  updateHUD();
+}
+
+function onTouchCrouchDown() {
+  state.crouch = !state.crouch;
+  showToast(state.crouch ? '蹲下' : '站立');
+}
+
+function onTouchCrouchUp() {
+  syncTouchButtons();
+}
+
+function onTouchViewDown() {
+  if (!marine) return;
+  marine.setView(marine.view === 'first' ? 'third' : 'first');
+  showToast(marine.view === 'third' ? '第三人稱視角' : '第一人稱視角');
+  syncCamera();
+}
+
+function onTouchViewUp() {
+  syncTouchButtons();
+}
+
+function onTouchPause(event) {
+  event.preventDefault();
+  if (state.mode === 'playing') pauseRun();
 }
 
 function onPointerLockChange() {
@@ -1208,6 +1439,7 @@ async function init() {
 
     loadingStatus.textContent = '正在載入 Retributor…';
     marine = await createPlayer({ scene, camera, textures, audio, weapon });
+    loadingStatus.textContent = '準備完成';
 
     // Mounted beyond the muzzle so the forward cone lights the hulk but does not
     // overexpose the bolter held in front of the camera.
@@ -1281,5 +1513,20 @@ btnVictoryRestart.addEventListener('click', startRun);
 btnDefeatRestart.addEventListener('click', startRun);
 btnRetry.addEventListener('click', () => window.location.reload());
 btnMute.addEventListener('click', toggleMute);
+canvas.addEventListener('pointerdown', onTouchLookStart);
+canvas.addEventListener('pointermove', onTouchLookMove);
+canvas.addEventListener('pointerup', onTouchLookEnd);
+canvas.addEventListener('pointercancel', onTouchLookEnd);
+touchJoystick.addEventListener('pointerdown', onJoystickDown);
+touchJoystick.addEventListener('pointermove', onJoystickMove);
+touchJoystick.addEventListener('pointerup', onJoystickEnd);
+touchJoystick.addEventListener('pointercancel', onJoystickEnd);
+bindTouchButton(touchFire, onTouchFireDown, onTouchFireUp);
+bindTouchButton(touchAim, onTouchAimDown, onTouchAimUp);
+bindTouchButton(touchJump, onTouchJumpDown, onTouchJumpUp);
+bindTouchButton(touchReload, onTouchReloadDown, null);
+bindTouchButton(touchCrouch, onTouchCrouchDown, onTouchCrouchUp);
+bindTouchButton(touchView, onTouchViewDown, onTouchViewUp);
+touchPause.addEventListener('pointerdown', onTouchPause);
 
 init();
