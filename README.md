@@ -51,6 +51,7 @@
 
 - 公開網址：https://astartes-ii.pages.dev/
 - 原始碼：https://github.com/penink-WH/astartes-ii
+- 下載版 Release：https://github.com/penink-WH/astartes-ii/releases/tag/v1.0.0
 - 可安裝 PWA：桌面 Chrome／Edge 或 Android Chrome 可「安裝應用程式」；iOS Safari 可「加入主畫面」。Service Worker 僅在 HTTPS 且非 Capacitor／非 QA 模式時註冊。
 
 直接以瀏覽器開啟 `index.html` 也可執行（單一檔案，模型與貼圖已內嵌，支援 `file://`）。若要本機伺服器：
