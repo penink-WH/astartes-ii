@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080b">
+  <link rel="icon" href="data:,">
+  <title>ASTARTES II — RETRIBUTORS // 淨化行動</title>
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="第一人稱爆彈槍射擊遊戲畫面"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="damage-flash" aria-hidden="true"></div>
+
+    <div id="hud" class="hud" aria-hidden="true">
+      <div class="hud-top">
+        <div class="brand-block">
+          <div class="brand-mark">RETRIBUTORS // PURGATION</div>
+          <div class="brand-title">ASTARTES II</div>
+          <div class="hud-line"><span id="wave-value">WAVE 1 / 5</span><span class="sep">/</span><span id="objective">肅清異形蟲群</span></div>
+        </div>
+        <div class="stats-block">
+          <div class="stat"><span class="stat-label">SCORE</span><span id="score-value">0</span></div>
+          <div class="stat"><span class="stat-label">KILLS</span><span id="kills-value">0</span></div>
+          <button id="btn-mute" class="mute-btn" type="button" aria-pressed="false">音效：開</button>
+        </div>
+      </div>
+
+      <div id="boss-bar" class="boss-bar" aria-hidden="true">
+        <div class="boss-label">BROODLORD // GENESTEALER PATRIARCH</div>
+        <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+      </div>
+
+      <div class="crosshair-wrap" aria-hidden="true">
+        <div id="crosshair" class="crosshair"></div>
+        <div id="hit-marker" class="hit-marker"></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="vitals">
+          <div class="vital-row"><span class="vital-label">HEALTH</span><span id="health-value">100</span></div>
+          <div class="bar"><div id="health-fill" class="bar-fill health"></div></div>
+          <div class="vital-row"><span class="vital-label">ARMOR</span><span id="armor-value">100</span></div>
+          <div class="bar"><div id="armor-fill" class="bar-fill armor"></div></div>
+        </div>
+        <div class="ammo-block">
+          <div class="ammo-main"><span id="ammo-value">30</span><span class="ammo-slash">/</span><span id="reserve-value">270</span></div>
+          <div id="reload-label" class="reload-label"></div>
+        </div>
+      </div>
+
+      <div id="wave-banner" class="wave-banner" aria-hidden="true">
+        <div id="wave-banner-title" class="wave-banner-title"></div>
+        <div id="wave-banner-sub" class="wave-banner-sub"></div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="pointer-hint" class="pointer-hint">點擊畫面以鎖定滑鼠視角</div>
+    </div>
+
+    <div id="overlay-loading" class="overlay active" aria-hidden="false">
+      <div class="overlay-panel loading-panel">
+        <div class="kicker">ASTARTES II // FAN-MADE TRIBUTE</div>
+        <div class="loading-title">LOADING</div>
+        <div id="loading-status" class="loading-status">正在準備空間廢船…</div>
+        <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="overlay-title" class="overlay" aria-hidden="true">
+      <div class="overlay-panel title-panel">
+        <div class="kicker">FAN-MADE TRIBUTE // NON-COMMERCIAL</div>
+        <h1 class="title-main">ASTARTES II</h1>
+        <div class="title-sub">RETRIBUTORS // 淨化行動</div>
+        <p class="title-copy">第一／第三人稱爆彈槍射擊。在哥德式空間廢船中肅清異形蟲群，擊倒 Broodlord，開啟撤離閘門。</p>
+        <div class="title-controls">
+          <div class="control-row"><span class="key">W A S D</span><span>移動</span></div>
+          <div class="control-row"><span class="key">SHIFT</span><span>衝刺</span></div>
+          <div class="control-row"><span class="key">滑鼠左鍵</span><span>射擊</span></div>
+          <div class="control-row"><span class="key">滑鼠右鍵</span><span>瞄準</span></div>
+          <div class="control-row"><span class="key">V</span><span>第一／第三人稱</span></div>
+          <div class="control-row"><span class="key">C</span><span>蹲下</span></div>
+          <div class="control-row"><span class="key">SPACE</span><span>跳躍</span></div>
+          <div class="control-row"><span class="key">Q / E</span><span>側身探頭</span></div>
+          <div class="control-row"><span class="key">R</span><span>裝填</span></div>
+          <div class="control-row"><span class="key">M</span><span>音效開關</span></div>
+          <div class="control-row"><span class="key">ESC / P</span><span>暫停</span></div>
+        </div>
+        <button id="btn-start" class="btn btn-primary" type="button">開始淨化行動</button>
+        <div class="disclaimer">非官方粉絲自製作品，與 Games Workshop / Warhammer 無關；不使用官方素材。</div>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay" aria-hidden="true">
+      <div class="overlay-panel pause-panel">
+        <div class="kicker">MISSION SUSPENDED</div>
+        <h2 class="overlay-title">PAUSED // 暫停</h2>
+        <p class="overlay-copy">淨化行動暫時中止。整備完成後再點擊繼續。</p>
+        <button id="btn-resume" class="btn btn-primary" type="button">繼續行動</button>
+      </div>
+    </div>
+
+    <div id="overlay-victory" class="overlay" aria-hidden="true">
+      <div class="overlay-panel result-panel victory-panel">
+        <div class="kicker">MISSION COMPLETE</div>
+        <h2 class="overlay-title">PURGATION COMPLETE</h2>
+        <p class="overlay-copy">撤離閘門已穿越。空間廢船中的異形威脅暫時肅清。</p>
+        <div class="result-grid">
+          <div class="result-item"><span class="result-label">TIME</span><span id="victory-time" class="result-value">00:00</span></div>
+          <div class="result-item"><span class="result-label">KILLS</span><span id="victory-kills" class="result-value">0</span></div>
+          <div class="result-item"><span class="result-label">SCORE</span><span id="victory-score" class="result-value">0</span></div>
+        </div>
+        <button id="btn-victory-restart" class="btn btn-primary" type="button">再次淨化</button>
+      </div>
+    </div>
+
+    <div id="overlay-defeat" class="overlay" aria-hidden="true">
+      <div class="overlay-panel result-panel defeat-panel">
+        <div class="kicker">MISSION FAILED</div>
+        <h2 class="overlay-title">YOU HAVE FALLEN</h2>
+        <p class="overlay-copy">基因竊取者突破了防線。淨化行動失敗。</p>
+        <div class="result-grid">
+          <div class="result-item"><span class="result-label">TIME</span><span id="defeat-time" class="result-value">00:00</span></div>
+          <div class="result-item"><span class="result-label">KILLS</span><span id="defeat-kills" class="result-value">0</span></div>
+          <div class="result-item"><span class="result-label">SCORE</span><span id="defeat-score" class="result-value">0</span></div>
+        </div>
+        <button id="btn-defeat-restart" class="btn btn-primary" type="button">再次淨化</button>
+      </div>
+    </div>
+
+    <div id="overlay-error" class="overlay" aria-hidden="true">
+      <div class="overlay-panel error-panel">
+        <div class="kicker">SYSTEM FAULT</div>
+        <h2 class="overlay-title">無法啟動渲染</h2>
+        <p id="error-message" class="overlay-copy">WebGL 初始化失敗。</p>
+        <button id="btn-retry" class="btn btn-primary" type="button">重新載入</button>
+      </div>
+    </div>
+  </div>
+  <script>/*__BUNDLE__*/</script>
+</body>
+</html>

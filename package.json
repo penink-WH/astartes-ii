@@ -1,0 +1,16 @@
+{
+  "name": "astartes-ii",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "assets": "node tools/build-assets.mjs",
+    "test": "node test/qa.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}
